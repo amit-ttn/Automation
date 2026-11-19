@@ -37,7 +37,7 @@ const config = {
     reporter: 'html',
 
     use: {
-        browserName: 'firefox',
+        browserName: 'chromium',
         headless: false,
 // channel: 'msedge'
 // Browser	Playwright configuration
