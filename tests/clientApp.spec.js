@@ -44,8 +44,7 @@ test("SignUp form filling", async ({page}) => {
     const optionCount = await dropdown.locator("button").count();
     for (let i = 0; i < optionCount; i++) {
         const text = await dropdown.locator("button").nth(i).textContent()
-        if(text === " India")
-        {
+        if (text === " India") {
             await dropdown.locator("button").nth(i).click();
             break;
         }
@@ -55,11 +54,26 @@ test("SignUp form filling", async ({page}) => {
     page.locator(".action__submit").click();
 
     await expect(page.locator(".hero-primary")).toHaveText(" Thankyou for the order. ");
-    const orderid =await page.locator(".em-spacer-1 .ng-star-inserted").textContent()
+    const orderid = await page.locator(".em-spacer-1 .ng-star-inserted").textContent()
     console.log(orderid);
+
+    await page.locator("button[routerlink*='myorder']").click();
+
+    // page.locator("tbody").waitFor();
+    const rows = await page.locator("tbody tr");
+
+
+    for (let i = 0; i < await rows.count(); ++i) {
+        const rowOrderId = await rows.nth(i).locator("th").textContent();
+        if (orderid.includes(rowOrderId)) {
+            await rows.nth(i).locator("button").first().click();
+            break;
+        }
+
+    }
+    const orderIdDetails = await page.locator(".col-text").textContent();
+    expect(orderid.includes(orderIdDetails)).toBeTruthy();
     await page.pause()
-
-
 
 
 })
