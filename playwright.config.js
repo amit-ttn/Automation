@@ -27,6 +27,9 @@ import { defineConfig, devices } from '@playwright/test';
 // module.exports =config
 const config = {
     testDir: './tests',
+    testMatch: '**/*.spec.js',
+    retries: 0,
+
 
     timeout: 40 * 1000,
 
@@ -39,6 +42,10 @@ const config = {
     use: {
         browserName: 'chromium',
         headless: false,
+        actionTimeout: 10*1000,
+        navigationTimeout: 30*1000,
+        screenshot: 'on',
+        trace:'retain-on-failure'
 // channel: 'msedge'
 // Browser	Playwright configuration
 // Chromium	browserName: 'chromium'

@@ -91,6 +91,7 @@ test('UI Controls',async ({page})=>{
     console.log(await page.locator(".radiotextsty").last().isChecked());
     await expect(page.locator(".radiotextsty").last()).toBeChecked();
     // await page.pause();
+    await page.locator('#terms').waitFor()
     await page.locator("#terms").click();
     await expect(page.locator("#terms")).toBeChecked();
     await page.locator("#terms").uncheck();
@@ -100,7 +101,7 @@ test('UI Controls',async ({page})=>{
 
 })
 
-test.only('Child window handle', async ({browser}) => {
+test('Child window handle', async ({browser}) => {
     //const userName =  page.locator("#username")
     const context = await browser.newContext();
     const page = await context.newPage();

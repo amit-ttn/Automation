@@ -73,7 +73,7 @@ test("SignUp form filling", async ({page}) => {
     }
     const orderIdDetails = await page.locator(".col-text").textContent();
     expect(orderid.includes(orderIdDetails)).toBeTruthy();
-    await page.pause()
+
 
 
 })
