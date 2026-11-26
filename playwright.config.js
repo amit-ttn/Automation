@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
+import { trace } from 'node:console';
 
 /**
  * Read environment variables from file.
@@ -45,7 +46,8 @@ const config = {
         actionTimeout: 10*1000,
         navigationTimeout: 30*1000,
         screenshot: 'on',
-        trace:'retain-on-failure'
+        // trace:'retain-on-failure'
+        trace:'on',
 // channel: 'msedge'
 // Browser	Playwright configuration
 // Chromium	browserName: 'chromium'
