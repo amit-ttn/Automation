@@ -2,6 +2,7 @@ const {test, expect} = require("@playwright/test");
 
 test("SignUp form filling", async ({page}) => {
 
+
     const email = "Amit6396@gmail.com"
     const products = page.locator(".card-body");
     const productName = 'ZARA COAT 3'
