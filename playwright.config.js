@@ -29,7 +29,7 @@ import { trace } from 'node:console';
 const config = {
     testDir: './tests',
     testMatch: '**/*.spec.js',
-    retries: 0,
+    retries: 2,
 
 
     timeout: 40 * 1000,

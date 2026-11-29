@@ -1,5 +1,5 @@
 const  {test,expect,request} = require('@playwright/test');
-const {custometest} = require("../tests/utils/fixtures.js")
+const {custometest} = require("D:\\Automation\\utils\\fixtures.js")
 
 custometest("Fixtures demo",async ({authenticatedPage,createOrder,testDataForOrder})=>{
 

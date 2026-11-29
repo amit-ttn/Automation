@@ -4,15 +4,22 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "npx playwright test tests/WebAPIPart1.spec.js --headed"
+    "_comment_test": "npx playwright test tests/WebAPIPart1.spec.js --headed",
+    "regression": "npx playwright test",
+    "webTest": "npx playwright test --grep @Web",
+    "APITests": "npx playwright test --grep @API",
+    "ChromeNewConfig": "npx playwright test  --config playwright2.config.js --project=chrome "
   },
   "keywords": [],
   "type": "commonjs",
   "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
     "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.6"
+    "@types/node": "^26.6.6",
+    "allure-playwright": "^3.15.0",
+    "typescript": "^7.0.2"
   },
   "dependencies": {
-    "exceljs": "^4.4.0"
+    "exceljs": "4.4.0"
   }
 }

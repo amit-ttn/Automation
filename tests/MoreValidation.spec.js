@@ -1,8 +1,9 @@
 const {test,expect} = require('@playwright/test')
 const path = require("node:path");
 
-
-test("Popup validation",async ({page})=>
+// test.describe.configure({mode:'parallel'})
+test.describe.configure({mode:'serial'})
+test("@Web Popup validation",async ({page})=>
 {
     await page.goto("https://rahulshettyacademy.com/AutomationPractice/")
     // await page.goto("https://google.com")
@@ -42,8 +43,9 @@ test("screenshot and visual comparison",async ({page})=>
 
 //screenshot -store --> screenshot
 
-test.only("visual testing",async ({page})=>{
+test("visual testing",async ({page})=>{
 
     await page.goto("https://google.com/");
+    // await page.timeout(5000);
     expect(await page.screenshot()).toMatchSnapshot('landing.png')
 })

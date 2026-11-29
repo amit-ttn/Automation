@@ -9,7 +9,7 @@ const {test, expect} = require('@playwright/test');
 
 // for function keyword we can use fat arrow =>
 
-test('Browser Context Playwright test',async  ({browser})=>{
+test('@Web Browser Context Playwright test',async  ({browser})=>{
 
     //chrome- plugins/cookies
     const context = await browser.newContext();
@@ -28,7 +28,7 @@ test('Page Playwright test',async  ({page})=>{
 
 });
 
-test.only('Login form filling',async  ({page,browser})=>{
+test('Login form filling',async  ({page,browser})=>{
      const context = await browser.newContext();
      const form = await context.newPage();
      //page.route('**/*.{jpg,png,jpeg}',route=> route.abort());
@@ -83,7 +83,7 @@ test("SignUp form filling",async ({page})=>{
 //https://rahulshettyacademy.com/client/#/auth/login
 
 
-test('UI Controls',async ({page})=>{
+test('@Web UI Controls',async ({page})=>{
     await page.goto("https://rahulshettyacademy.com/loginpagePractise/");
     const userName =  page.locator("#username")
     const signIn =  page.locator("#signInBtn")
