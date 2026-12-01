@@ -26,56 +26,71 @@ for (const data of dataSet) {
         await dashboardPage.searchProductAddToCart(data.productName);
         await dashboardPage.navigateToCart();
 
+        const cartPage = poManager.cartPage;
+        await cartPage.verifyProductIsDisplayed(data.productName);
+        await cartPage.Checkout();
 
-        await page.locator("div li").first().waitFor();
-        const bool = await page.locator("h3:has-text('ZARA COAT 3')").isVisible();
-        expect(bool).toBeTruthy();
+        const orderReviewPage = poManager.getOrderReviewPage();
+        await orderReviewPage.searchCountryAndSelect("ind","India");
+        const orderId = await orderReviewPage.SubmitAndGetOrderId();
+        console.log(orderId);
 
-        await page.locator("text=Checkout").click();
-        await page.locator("[placeholder*='Country']").pressSequentially("ind");
-        // await page.locator("[placeholder*='Country']").pressSequentially("ind",{delay:100});
-        //await page.locator("[placeholder*='Countery']").fill("ind",{delay:100});
-        const dropdown = await page.locator(".ta-results");
-        await dropdown.waitFor();
-
-        const optionCount = await dropdown.locator("button").count();
-        for (let i = 0; i < optionCount; i++) {
-            const text = await dropdown.locator("button").nth(i).textContent()
-            if (text === " India") {
-                await dropdown.locator("button").nth(i).click();
-                break;
-            }
-        }
-
-        await page.locator(".action__submit").click();
-
-        await expect(page.locator(".hero-primary")).toHaveText(" Thankyou for the order. ");
-        const orderid = await page.locator(".em-spacer-1 .ng-star-inserted").textContent()
-        console.log(orderid);
-
-        await page.locator("button[routerlink*='myorder']").click();
+        await dashboardPage.navigateToCart();
+        const orderHistoryPage = poManager.getOrderHistoryPage();
+        await orderHistoryPage.searchOrderAndSelect(orderId);
+        expect(orderId.includes(await orderHistoryPage.getOrderId())).toBeTruthy();
 
 
-        await page.locator("tbody").waitFor();
-        const rows = await page.locator("tbody tr");
 
-
-        for (let i = 0; i < await rows.count(); ++i) {
-            const rowOrderId = await rows.nth(i).locator("th").textContent();
-            if (orderid.includes(rowOrderId)) {
-                await rows.nth(i).locator("button").first().click();
-                break;
-            }
-
-        }
-        // await page.pause()
-
-        const orderIdDetails = await page.locator(".col-text").first().textContent();
-        expect(orderid.includes(orderIdDetails)).toBeTruthy();
-
-        expect(await page.locator(".text").first()).toHaveText(data.username);
-
-
+    //     await page.locator("div li").first().waitFor();
+    //     const bool = await page.locator("h3:has-text('ZARA COAT 3')").isVisible();
+    //     expect(bool).toBeTruthy();
+    //
+    //     await page.locator("text=Checkout").click();
+    //     await page.locator("[placeholder*='Country']").pressSequentially("ind");
+    //     // await page.locator("[placeholder*='Country']").pressSequentially("ind",{delay:100});
+    //     //await page.locator("[placeholder*='Countery']").fill("ind",{delay:100});
+    //     const dropdown = await page.locator(".ta-results");
+    //     await dropdown.waitFor();
+    //
+    //     const optionCount = await dropdown.locator("button").count();
+    //     for (let i = 0; i < optionCount; i++) {
+    //         const text = await dropdown.locator("button").nth(i).textContent()
+    //         if (text === " India") {
+    //             await dropdown.locator("button").nth(i).click();
+    //             break;
+    //         }
+    //     }
+    //
+    //     await page.locator(".action__submit").click();
+    //
+    //     await expect(page.locator(".hero-primary")).toHaveText(" Thankyou for the order. ");
+    //     const orderid = await page.locator(".em-spacer-1 .ng-star-inserted").textContent()
+    //     console.log(orderid);
+    //
+    //     await page.locator("button[routerlink*='myorder']").click();
+    //
+    //
+    //     await page.locator("tbody").waitFor();
+    //     const rows = await page.locator("tbody tr");
+    //
+    //
+    //     for (let i = 0; i < await rows.count(); ++i) {
+    //         const rowOrderId = await rows.nth(i).locator("th").textContent();
+    //         if (orderid.includes(rowOrderId)) {
+    //             await rows.nth(i).locator("button").first().click();
+    //             break;
+    //         }
+    //
+    //     }
+    //     // await page.pause()
+    //
+    //     const orderIdDetails = await page.locator(".col-text").first().textContent();
+    //     expect(orderid.includes(orderIdDetails)).toBeTruthy();
+    //
+    //     expect(await page.locator(".text").first()).toHaveText(data.username);
+    //
+    //
     })
 }
 

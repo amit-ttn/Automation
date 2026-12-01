@@ -8,8 +8,8 @@
     "regression": "npx playwright test",
     "webTest": "npx playwright test --grep @Web",
     "APITests": "npx playwright test --grep @API",
-    "ChromeNewConfig": "npx playwright test  --config playwright2.config.js --project=chrome "
-  },
+    "ChromeNewConfig": "npx playwright test  --config playwright2.config.js --project=chrome ",
+    "cucumberRegression": "npx cucumber-js --tags @Validation --retry 2 --exit --format html:cucumber-report.html"  },
   "keywords": [],
   "type": "commonjs",
   "devDependencies": {

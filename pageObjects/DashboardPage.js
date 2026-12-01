@@ -3,40 +3,63 @@ const {expect} = require("@playwright/test");
 class DashboardPage{
     constructor(page){
 
+        // this.page = page;
+        // this.products = page.locator(".card-body");
+        // this.productText = page.locator(".card-body b");
+        // this.cart= page.locator("[routerlink*='cart']")
+
         this.page = page;
         this.products = page.locator(".card-body");
-        this.productText = page.locator(".card-body b");
-        this.cart= page.locator("[routerlink*='cart']")
+        this.productsText = page.locator(".card-body b");
+        this.cart =  page.locator("[routerlink*='cart']");
+        this.orders = page.locator("button[routerlink*='myorders']");
     }
 
-    async searchProductAddToCart(productName){
+    // async searchProductAddToCart(productName){
+    //
+    //
+    //     await this.page.locator(".card-body b").first().waitFor();
+    //     const titles = await this.productText.allTextContents();
+    //     console.log(titles);
+    //
+    //
+    //     // await page.pause()
+    //     // Zara Coar 3
+    //     const count = await this.products.count();
+    //
+    //     for (let i = 0; i < count; i++) {
+    //         if (await this.products.nth(i).locator("b").textContent() == productName) {
+    //             //add to cart
+    //
+    //             await this.products.nth(i).locator("text= Add To Cart").click();
+    //             break;
+    //         }
+    //
+    //
+    //     }
+    // }
 
+    async searchProductAddCart(productName)
+    {
 
-        await this.page.locator(".card-body b").first().waitFor();
-        const titles = await this.productText.allTextContents();
+        const titles= await this.productsText.allTextContents();
         console.log(titles);
-
-
-        // await page.pause()
-        // Zara Coar 3
         const count = await this.products.count();
-
-        for (let i = 0; i < count; i++) {
-            if (await this.products.nth(i).locator("b").textContent() == productName) {
+        for(let i =0; i < count; ++i)
+        {
+            if(await this.products.nth(i).locator("b").textContent() === productName)
+            {
                 //add to cart
-
                 await this.products.nth(i).locator("text= Add To Cart").click();
                 break;
             }
-
-
         }
     }
-    async navigateToCart()
+
+    async goToCart()
     {
         await this.cart.click();
     }
-
 }
 
 module.exports = {DashboardPage};
