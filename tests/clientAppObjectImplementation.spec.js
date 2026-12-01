@@ -9,7 +9,6 @@ const dataSet = JSON.parse(JSON.stringify(require("D:\\Automation\\utils\\PlaceO
 for (const data of dataSet) {
 
 
-    test(`@Web Client App Login for ${data.productName}`, async ({page}) =>
      {
 
         const poManager = new POManager(page);
@@ -30,16 +29,26 @@ for (const data of dataSet) {
         await cartPage.verifyProductIsDisplayed(data.productName);
         await cartPage.Checkout();
 
-        const orderReviewPage = poManager.getOrderReviewPage();
-        await orderReviewPage.searchCountryAndSelect("ind","India");
-        const orderId = await orderReviewPage.SubmitAndGetOrderId();
-        console.log(orderId);
 
         await dashboardPage.navigateToCart();
         const orderHistoryPage = poManager.getOrderHistoryPage();
         await orderHistoryPage.searchOrderAndSelect(orderId);
         expect(orderId.includes(await orderHistoryPage.getOrderId())).toBeTruthy();
 
+        for (let i = 0; i < await rows.count(); ++i) {
+            const rowOrderId = await rows.nth(i).locator("th").textContent();
+            if (orderid.includes(rowOrderId)) {
+                await rows.nth(i).locator("button").first().click();
+                break;
+            }
+
+        }
+        // await page.pause()
+
+        const orderIdDetails = await page.locator(".col-text").first().textContent();
+        expect(orderid.includes(orderIdDetails)).toBeTruthy();
+
+        expect(await page.locator(".text").first()).toHaveText(data.username);
 
 
     //     await page.locator("div li").first().waitFor();
@@ -94,7 +103,6 @@ for (const data of dataSet) {
     })
 }
 
-customTest( "Client App Login"  ,async ({ page,testDataForOrder})  =>{
 
         const poManager = new POManager(page);
         const username = "Amit6396@gmail.com"

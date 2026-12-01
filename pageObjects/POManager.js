@@ -1,9 +1,3 @@
-const {DashboardPage}=require('D:\\Automation\\pageObjects\\DashboardPage.js')
-const {LoginPage}=require('D:\\Automation\\pageObjects\\LoginPage.js')
-const {CartPage}=require('D:\\Automation\\pageObjects\\CartPage.js')
-const {OrdersReviewPage}=require('D:\\Automation\\pageObjects\\OrdersReviewPage.js')
-const {OrdersHistoryPage}=require('D:\\Automation\\pageObjects\\OrdersHistoryPage.js')
-
 class POManager {
     constructor(page) {
 

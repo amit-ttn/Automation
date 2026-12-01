@@ -8,12 +8,10 @@ this.password = page.locator("#userPassword");
     }
 
 
-   async goTo()
     {
         await this.page.goto("https://rahulshettyacademy.com/client/#/auth/login")
     }
 
-    async loginValid(username, password){
         await this.userName.fill(username)
         await this.password.fill(password)
         await this.signInbutton.click()

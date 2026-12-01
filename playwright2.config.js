@@ -4,11 +4,6 @@ const config = {
     testMatch: '**/*.spec.js',
     retries: 0,
 
-    /* Maximum time one test can run for.*/
-    //10
-    retries : 1,
-    workers : 3,
-    timeout: 30 * 1000,
     expect: {
         timeout: 5 * 1000,
     },
@@ -20,7 +15,6 @@ const config = {
 
             use: {
                 browserName: 'firefox',
-                headless: false,
                 actionTimeout: 10 * 1000,
                 navigationTimeout: 30 * 1000,
                 screenshot: 'off',
@@ -49,7 +43,6 @@ const config = {
                 //permissions:['geolocation'],
                 // trace:'retain-on-failure'
                 trace: 'on',
-                // viewport : {width: 1280, height:720}
                 //  ...devices['iPhone 11 Pro']
 
 
