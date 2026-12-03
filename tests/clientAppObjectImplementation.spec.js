@@ -1,10 +1,10 @@
 const {test, expect} = require("@playwright/test");
 const {customTest} = require("../utils/test-base")
-const {POManager} = require ("D:\\Automation\\pageObjects\\POManager.js");
-//const {LoginPage} =require("D:\\Automation\\pageObjects\\LoginPage.js");
-//const {DashboardPage} = require("D:\\Automation\\pageObjects\\DashboardPage.js");
+const {POManager} = require ("../pageObjects/POManager.js");
+//const {LoginPage} =require("../pageObjects/LoginPage.js");
+//const {DashboardPage} = require("../pageObjects/DashboardPage.js");
 //JSON>>String>>JS Object
-const dataSet = JSON.parse(JSON.stringify(require("D:\\Automation\\utils\\PlaceOrderTestData.json")));
+const dataSet = JSON.parse(JSON.stringify(require("../utils/PlaceOrderTestData.json")));
 
 for (const data of dataSet) {
 
