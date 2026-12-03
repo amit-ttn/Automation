@@ -30,7 +30,7 @@ jobs:
 
       - name: Run Playwright tests
         env: 
-          PLAYWRIGHT_SERVICE_URL : ${'wss://eastus.api.playwright.microsoft.com/playwrightworkspaces/d43401c7-600d-4615-9365-51e4ad228220/browsers'}
+          PLAYWRIGHT_SERVICE_URL : ${ PLAYWRIGHT_SERVICE_URL }
 
         run: npx playwright test --config=playwright.service.config.js --workers=4
 
