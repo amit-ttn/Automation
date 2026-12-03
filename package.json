@@ -9,10 +9,13 @@
     "webTest": "npx playwright test --grep @Web",
     "APITests": "npx playwright test --grep @API",
     "ChromeNewConfig": "npx playwright test  --config playwright2.config.js --project=chrome ",
-    "cucumberRegression": "npx cucumber-js --tags @Validation --retry 2 --exit --format html:cucumber-report.html"  },
+    "cucumberRegression": "npx cucumber-js --tags @Validation --retry 2 --exit --format html:cucumber-report.html"
+  },
   "keywords": [],
   "type": "commonjs",
   "devDependencies": {
+    "@azure/identity": "^4.14.1",
+    "@azure/playwright": "^1.1.6",
     "@cucumber/cucumber": "^13.3.0",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
